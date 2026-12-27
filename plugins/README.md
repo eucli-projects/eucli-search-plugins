@@ -2,12 +2,13 @@
 
 # 官方搜索供应商插件区
 
-本目录收录首批 **11 款**面向 `esearch`（`eucli-search`）的官方搜索供应商插件，完全遵守双模插件协议 v1。
+本目录收录 **12 款**面向 `esearch`（`eucli-search`）的官方搜索供应商插件，完全遵守双模插件协议 v1。
 
 | 插件 ID | 形态 | 能力 | 覆盖模式 | 鉴权方式 |
 | --- | --- | --- | --- | --- |
 | `anysearch` | `declarative` | `search` | `general`, `news`, `academic`, `community`, `deep` | 可选（支持匿名或 `ANYSEARCH_API_KEY`） |
 | `tavily` | `declarative` | `search`, `extract` | `general`, `news`, `academic`, `extract`, `deep` | `TAVILY_API_KEY` |
+| `deepseek` | `declarative` | `search` | `general`, `news`, `academic`, `community`, `deep` | `DEEPSEEK_API_KEY` |
 | `zhihu` | `executable`（原生 Go） | `search` | `community`, `general`, `deep` | `ZHIHU_ACCESS_SECRET` + 动态时间戳 |
 | `exa` | `declarative` | `search` | `general`, `news`, `academic`, `deep` | `EXA_API_KEY` |
 | `brave` | `declarative` | `search` | `general`, `news`, `deep` | `BRAVE_API_KEY` |

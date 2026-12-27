@@ -15,6 +15,7 @@ var expectedPlugins = []string{
 	"anysearch",
 	"bocha",
 	"brave",
+	"deepseek",
 	"exa",
 	"firecrawl",
 	"jina",
@@ -25,7 +26,7 @@ var expectedPlugins = []string{
 	"zhihu",
 }
 
-func TestAllElevenPluginsManifestAndSpecValid(t *testing.T) {
+func TestAllOfficialPluginsManifestAndSpecValid(t *testing.T) {
 	root := filepath.Join("..")
 	entries, err := os.ReadDir(filepath.Join(root, "plugins"))
 	if err != nil {
@@ -112,7 +113,98 @@ func TestDeterministicPackAndRegistryIndexIntegrity(t *testing.T) {
 		t.Fatalf("invalid generated index JSON: %v", err)
 	}
 	if parsed.SchemaVersion != 1 || len(parsed.Plugins) != len(expectedPlugins) {
-		t.Fatalf("expected 11 plugins in generated index, got %+v", parsed)
+		t.Fatalf("expected %d plugins in generated index, got %+v", len(expectedPlugins), parsed)
+	}
+}
+
+func TestDeepSeekPluginSearchOnlyContract(t *testing.T) {
+	manifestRaw, err := os.ReadFile(filepath.Join("..", "plugins", "deepseek", "manifest.json"))
+	if err != nil {
+		t.Fatalf("read deepseek manifest failed: %v", err)
+	}
+	var manifest struct {
+		ID           string   `json:"id"`
+		Kind         string   `json:"kind"`
+		Capabilities []string `json:"capabilities"`
+		Auth         struct {
+			Required bool     `json:"required"`
+			EnvVars  []string `json:"envVars"`
+		} `json:"auth"`
+		Limits struct {
+			DefaultMaxResults int `json:"defaultMaxResults"`
+			MaxResults        int `json:"maxResults"`
+		} `json:"limits"`
+	}
+	if err := json.Unmarshal(manifestRaw, &manifest); err != nil {
+		t.Fatalf("unmarshal deepseek manifest failed: %v", err)
+	}
+	if manifest.ID != "deepseek" || manifest.Kind != "declarative" {
+		t.Fatalf("unexpected manifest identity: %+v", manifest)
+	}
+	if len(manifest.Capabilities) != 1 || manifest.Capabilities[0] != "search" {
+		t.Fatalf("deepseek plugin MUST declare search-only capability (fetch reserved for dedicated CLI), got %v", manifest.Capabilities)
+	}
+	if !manifest.Auth.Required || len(manifest.Auth.EnvVars) != 1 || manifest.Auth.EnvVars[0] != "DEEPSEEK_API_KEY" {
+		t.Fatalf("unexpected deepseek auth spec: %+v", manifest.Auth)
+	}
+	if manifest.Limits.MaxResults != 50 {
+		t.Fatalf("expected deepseek maxResults=50, got %d", manifest.Limits.MaxResults)
+	}
+
+	specRaw, err := os.ReadFile(filepath.Join("..", "plugins", "deepseek", "spec.json"))
+	if err != nil {
+		t.Fatalf("read deepseek spec failed: %v", err)
+	}
+	var spec struct {
+		BaseURL    string `json:"baseUrl"`
+		Operations map[string]struct {
+			Method     string `json:"method"`
+			Path       string `json:"path"`
+			AuthHeader *struct {
+				Name   string `json:"name"`
+				Prefix string `json:"prefix"`
+			} `json:"authHeader"`
+			BodyTemplate map[string]any `json:"bodyTemplate"`
+			Response     struct {
+				ItemsPath            []string `json:"itemsPath"`
+				QuotaStatusCodes     []int    `json:"quotaStatusCodes"`
+				RateLimitStatusCodes []int    `json:"rateLimitStatusCodes"`
+			} `json:"response"`
+		} `json:"operations"`
+	}
+	if err := json.Unmarshal(specRaw, &spec); err != nil {
+		t.Fatalf("unmarshal deepseek spec failed: %v", err)
+	}
+	if spec.BaseURL != "https://api.deepseek.com" {
+		t.Fatalf("unexpected baseUrl %q", spec.BaseURL)
+	}
+	if _, hasExtract := spec.Operations["extract"]; hasExtract {
+		t.Fatal("deepseek spec MUST NOT include extract operation")
+	}
+	op, ok := spec.Operations["search"]
+	if !ok || op.Method != "POST" || op.Path != "/v1/tools/search" {
+		t.Fatalf("unexpected search op: %+v", op)
+	}
+	if op.AuthHeader == nil || op.AuthHeader.Name != "Authorization" || op.AuthHeader.Prefix != "Bearer " {
+		t.Fatalf("unexpected authHeader: %+v", op.AuthHeader)
+	}
+	for k, want := range map[string]any{
+		"type":         "text",
+		"query":        "{query}",
+		"count":        "$maxResults",
+		"need_content": "$includeContent",
+		"ori_question": "{option.ori_question}",
+		"localization": "{option.localization}",
+	} {
+		if got := op.BodyTemplate[k]; got != want {
+			t.Fatalf("bodyTemplate[%q] = %v, want %v", k, got, want)
+		}
+	}
+	if len(op.Response.ItemsPath) == 0 || op.Response.ItemsPath[0] != "results" {
+		t.Fatalf("unexpected itemsPath: %v", op.Response.ItemsPath)
+	}
+	if len(op.Response.QuotaStatusCodes) == 0 || op.Response.QuotaStatusCodes[0] != 402 {
+		t.Fatalf("expected 402 in quotaStatusCodes, got %v", op.Response.QuotaStatusCodes)
 	}
 }
 

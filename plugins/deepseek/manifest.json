@@ -1,0 +1,25 @@
+{
+  "protocolVersion": 1,
+  "id": "deepseek",
+  "name": "DeepSeek Search",
+  "description": "DeepSeek 官方自研网页搜索（高密度长摘要、相关性评分、可选完整正文与极低单次成本）",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["search"],
+  "modes": ["general", "news", "academic", "community", "deep"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "1.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["DEEPSEEK_API_KEY"],
+    "configKey": "deepseek"
+  },
+  "limits": {
+    "defaultMaxResults": 10,
+    "maxResults": 50
+  },
+  "costHintUsd": 0.00075
+}
