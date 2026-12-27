@@ -15,16 +15,24 @@
 # 校验全部插件清单与规范
 go run ./cmd/plugin-pack validate --root .
 
-# 打包并刷新本仓静态商店索引
+# 本地全量打包并生成静态商店索引预览
 go run ./cmd/plugin-pack build-index --root . --out dist/plugins --index registry/index.json
+
+# 导出 Layer-1 声明式发布规格到外部临时目录（零源码树污染）
+go run ./cmd/plugin-pack emit-specs --root . --out /tmp/plugin-artifacts --specs-dir /tmp/release-specs
 
 # 运行完整测试与静态门禁
 go -C .dev-tools run ./cmd/run-actions --root .. verify-fast
 ```
 
-## 三、单仓独立云端发版
+## 三、单仓两层云端发布（逻辑三层 / 调用 Layer-1 核心引擎）
 
-通过 GitHub Actions 手动触发 `.github/workflows/release-plugin.yml`：
-- 先运行全量测试与确定性打包；
-- 将插件 ZIP 包及校验和发布至**本仓** GitHub Releases（标签 `<plugin-id>-v<version>`，与 CLI 本体仓完全隔离）；
-- 确认资产上传完成后，原子更新本仓 `registry/index.json` 并提交回主分支。
+本仓采用**单仓物理两层（逻辑三层）自包含云端发布架构**：
+
+1. **仓内 Layer-2 领域适配层**：`cmd/plugin-pack emit-specs` 负责全部 12 款插件契约校验、确定性打包与 Layer-1 声明式发布规格生成（落至仓外临时目录，零仓库污染）；`tools/release/publish-plugins.mjs` 负责单插件与批量增量编排。
+2. **Layer-1 通用核心发布引擎**：手动工作流 `.github/workflows/release-plugin.yml` 并列检出 `eucli-projects/release-workflows`（版本由 `core_ref` 控制），全权委托 Layer-1 执行 SemVer 递增校验、本仓 GitHub Release 资产上传（标签 `<plugin-id>-v<version>`）、基于 GitHub Contents API 乐观锁与 `409` 重试的 `registry/index.json` 原子提交、失败自动回滚以及发布后远端索引与下载字节数复核。
+3. **手动触发与增量保护**：
+   - 支持 `plugin_id`（留空为批量全量）、`dry_run`（默认 `true`）、`force`（默认 `false`）与 `core_ref`（默认 `main`）；
+   - **单插件模式**：严格交给 Layer-1 校验 `new > remote`，未升版本直接失败（仅显式 `force=true` 允许覆写）；
+   - **批量模式**：`dry_run=true` 或 `force=true` 时全量交由 Layer-1 执行；正式非强制发布时先读远端 `registry/index.json` 预检全部插件，遇任一降级立即中止，跳过已发布未变更版本，仅将升版或新增插件逐个原子发布。
+   - 如需本地同源预演，可运行 `node tools/release/publish-plugins.mjs --core <release-workflows-dir> --specs-dir <specs-dir> --dry-run --json`。

@@ -9,10 +9,20 @@ on:
         required: false
         default: ''
       dry_run:
-        description: '仅构建校验与生成本地索引预览，不上传 Release 也不提交索引'
+        description: '仅执行校验、打包与 Layer-1 远端索引预演，不上传 Release 也不修改索引'
         type: boolean
         required: false
         default: true
+      force:
+        description: '覆写已存在的同版本 Release 资产与索引快照（高危，默认关闭）'
+        type: boolean
+        required: false
+        default: false
+      core_ref:
+        description: 'Layer-1 通用发布核心 eucli-projects/release-workflows 的分支或标签'
+        type: string
+        required: false
+        default: 'main'
 
 permissions:
   contents: write
@@ -23,77 +33,127 @@ concurrency:
 
 jobs:
   publish:
-    name: Validate, Pack & Publish Plugins
+    name: Validate, Pack & Publish Plugins via Layer-1 Core
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout plugin repository
         uses: actions/checkout@v7
         with:
+          path: repo
           fetch-depth: 0
+
+      - name: Checkout Layer-1 release-workflows core
+        uses: actions/checkout@v7
+        with:
+          repository: eucli-projects/release-workflows
+          ref: ${{ inputs.core_ref }}
+          path: core
 
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version-file: repo/go.mod
 
-      - name: Run full test suite
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Run full test suite and static validation
+        shell: bash
+        env:
+          RELEASE_CORE_DIR: ${{ github.workspace }}/core
         run: |
+          set -euo pipefail
+          cd repo
           go vet ./...
           go test -count=1 ./...
+          go run ./cmd/plugin-pack validate --root .
+          node --test tests/release-driver.test.mjs
 
-      - name: Pack plugins and build static store index
+      - name: Pack plugins and emit declarative Layer-1 specs (external temp dir)
         shell: bash
         env:
           PLUGIN_ID: ${{ inputs.plugin_id }}
         run: |
           set -euo pipefail
-          args=(--root . --out dist/plugins --index registry/index.json)
+          ARTIFACTS_DIR="${RUNNER_TEMP}/plugin-artifacts"
+          SPECS_DIR="${RUNNER_TEMP}/release-specs"
+          rm -rf "$ARTIFACTS_DIR" "$SPECS_DIR"
+          ARGS=(
+            emit-specs
+            --root .
+            --out "$ARTIFACTS_DIR"
+            --specs-dir "$SPECS_DIR"
+            --release-repo "${{ github.repository }}"
+            --index-repo "${{ github.repository }}"
+            --index-branch main
+            --index-file registry/index.json
+          )
           if [ -n "$PLUGIN_ID" ]; then
-            args+=(--plugin "$PLUGIN_ID")
+            ARGS+=(--plugin "$PLUGIN_ID")
           fi
-          go run ./cmd/plugin-pack build-index "${args[@]}"
-          ls -lh dist/plugins
+          (cd repo && go run ./cmd/plugin-pack "${ARGS[@]}")
+          ls -lh "$ARTIFACTS_DIR" "$SPECS_DIR"
 
-      - name: Upload plugin releases to this plugin repository (when not dry_run)
-        if: ${{ !inputs.dry_run }}
+      - name: Publish via Layer-1 release-workflows driver
         shell: bash
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PLUGIN_ID: ${{ inputs.plugin_id }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
-          while IFS=$'\t' read -r pid ver files_csv; do
-            if [ -n "$PLUGIN_ID" ] && [ "$pid" != "$PLUGIN_ID" ]; then
-              continue
-            fi
-            tag="${pid}-v${ver}"
-            IFS=',' read -r -a file_list <<< "$files_csv"
-            upload_paths=()
-            for fname in "${file_list[@]}"; do
-              fpath="dist/plugins/${fname}"
-              test -f "$fpath"
-              upload_paths+=("$fpath")
-            done
-            if gh release view "$tag" >/dev/null 2>&1; then
-              gh release upload "$tag" "${upload_paths[@]}" --clobber
-            else
-              gh release create "$tag" "${upload_paths[@]}" \
-                --title "$tag" \
-                --notes "Official esearch provider plugin release ${tag}"
-            fi
-          done < <(jq -r '
-            .plugins[]
-            | .id as $id
-            | .latestVersion as $ver
-            | (.versions[] | select(.version == $ver))
-            | [$id, $ver, ([.artifacts[] | (.url | split("/") | last)] | join(","))]
-            | @tsv
-          ' registry/index.json)
+          SPECS_DIR="${RUNNER_TEMP}/release-specs"
+          RESULT_FILE="${RUNNER_TEMP}/release-result.json"
+          ARGS=(
+            repo/tools/release/publish-plugins.mjs
+            --core core
+            --specs-dir "$SPECS_DIR"
+            --json
+          )
+          if [ -n "$PLUGIN_ID" ]; then
+            ARGS+=(--plugin "$PLUGIN_ID")
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ "$FORCE" = "true" ]; then
+            ARGS+=(--force)
+          fi
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add registry/index.json
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(registry): update static plugin index"
-            git push origin HEAD:main
+          node "${ARGS[@]}" > "$RESULT_FILE"
+          cat "$RESULT_FILE"
+
+          node -e '
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            const modeTag = report.dryRun ? "🧪 DRY-RUN" : "🚀 LIVE";
+            const lines = [
+              `## ${modeTag} Plugin Release (${report.mode})`,
+              "",
+              `- **Total**: ${report.total} | **Published**: ${report.publishedCount} | **Dry-Run**: ${report.dryRunCount} | **Skipped**: ${report.skippedCount}`,
+              "",
+              "| Plugin | Version | Action | Detail |",
+              "| --- | --- | --- | --- |",
+            ];
+            for (const item of report.items) {
+              const detail = item.action === "skipped"
+                ? `skipped (${item.reason}: remote v${item.remoteVersion})`
+                : `${item.tag || "-"} (${item.versionPolicy?.status || "ok"})`;
+              lines.push(`| \`${item.id}\` | \`${item.version}\` | ${item.action} | ${detail} |`);
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          ' "$RESULT_FILE"
+
+      - name: Verify zero repository pollution
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIRTY="$(git -C repo status --porcelain)"
+          if [ -n "$DIRTY" ]; then
+            echo "ERROR: Repository working tree was modified during release:" >&2
+            echo "$DIRTY" >&2
+            exit 1
           fi
