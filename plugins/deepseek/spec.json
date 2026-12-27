@@ -21,9 +21,11 @@
         "fields": {
           "title": ["title"],
           "url": ["url"],
-          "snippet": ["summary", "content"],
+          "snippet": ["snippet", "summary"],
           "content": ["content", "summary"],
-          "score": ["score"]
+          "publishedAt": ["date"],
+          "author": ["site_name"],
+          "score": ["rerank_score", "score"]
         },
         "authStatusCodes": [401, 403],
         "quotaStatusCodes": [402],

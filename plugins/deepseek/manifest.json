@@ -3,7 +3,7 @@
   "id": "deepseek",
   "name": "DeepSeek Search",
   "description": "DeepSeek 官方自研网页搜索（高密度长摘要、相关性评分、可选完整正文与极低单次成本）",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "declarative",
   "capabilities": ["search"],
   "modes": ["general", "news", "academic", "community", "deep"],
