@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T17:46:28Z",
+  "updatedAt": "2026-12-27T17:51:38Z",
   "plugins": [
     {
       "id": "anysearch",
@@ -128,7 +128,7 @@
         "community",
         "deep"
       ],
-      "latestVersion": "1.0.0",
+      "latestVersion": "1.0.1",
       "versions": [
         {
           "version": "1.0.0",
@@ -145,6 +145,25 @@
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/deepseek-v1.0.0/deepseek-1.0.0-any.zip",
               "sha256": "4239975a2c8e693cd05ccde25c4e3ef835939b87f13a036efcccab1a74947fbc",
               "size": 1139,
+              "format": "zip"
+            }
+          ]
+        },
+        {
+          "version": "1.0.1",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T17:51:38Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/deepseek-v1.0.1/deepseek-1.0.1-any.zip",
+              "sha256": "29a4191320e862d69fc177f086b6718acf4abe5f52500e5918bb2725bf547765",
+              "size": 1168,
               "format": "zip"
             }
           ]
