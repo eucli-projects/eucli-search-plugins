@@ -101,7 +101,7 @@ var fixedZipModTime = time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 
 func main() {
 	if len(os.Args) < 2 {
-		_, _ = fmt.Fprintln(os.Stderr, "用法: plugin-pack <validate|pack|build-index> [选项]")
+		_, _ = fmt.Fprintln(os.Stderr, "用法: plugin-pack <validate|pack|build-index|emit-specs> [选项]")
 		os.Exit(2)
 	}
 	sub := os.Args[1]
@@ -114,6 +114,8 @@ func main() {
 		err = cmdPack(args)
 	case "build-index":
 		err = cmdBuildIndex(args)
+	case "emit-specs":
+		err = cmdEmitSpecs(args)
 	default:
 		err = fmt.Errorf("未知子命令 %q", sub)
 	}
@@ -227,6 +229,9 @@ func validatePluginDir(dir string) error {
 	if m.ID != filepath.Base(dir) {
 		return fmt.Errorf("插件目录名 %q 与 manifest.id %q 不一致", filepath.Base(dir), m.ID)
 	}
+	if !isStrictSemver(m.Version) {
+		return fmt.Errorf("插件 %q version %q 必须为严格三段式 SemVer（x.y.z）", m.ID, m.Version)
+	}
 	if len(m.Capabilities) == 0 || len(m.Modes) == 0 {
 		return fmt.Errorf("插件 %q 缺少 capabilities 或 modes", m.ID)
 	}
@@ -288,6 +293,9 @@ func packPlugins(root, outDir, filter string, currentOnly bool) ([]packedArtifac
 			return nil, err
 		}
 		results = append(results, arts...)
+	}
+	if filter != "" && len(results) == 0 {
+		return nil, fmt.Errorf("未找到指定插件 %q", filter)
 	}
 	return results, nil
 }

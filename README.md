@@ -4,9 +4,9 @@
 
 ## 场景速查
 
-- **校验与测试全部插件**：运行 `go -C .dev-tools run ./cmd/run-actions --root .. verify-fast`（执行静态门禁、全部 12 款插件结构校验、`zhihu` 可执行插件单测与确定性打包测试）。
-- **本地全量打包并刷新商店索引**：运行 `go run ./cmd/plugin-pack build-index --root . --out dist/plugins --index registry/index.json`。
-- **云端发布单款或全量插件**：手动触发 `.github/workflows/release-plugin.yml`（预演传 `-f dry_run=true`），成品发布至本仓 GitHub Releases（标签 `<plugin-id>-v<version>`）并原子更新本仓 `registry/index.json`。
+- **校验与测试全部插件**：运行 `go -C .dev-tools run ./cmd/run-actions --root .. verify-fast`（执行静态门禁、全部 12 款插件结构校验、`zhihu` 可执行插件单测、确定性打包测试与 Layer-1 发布驱动单测）。
+- **本地全量打包并预览索引**：运行 `go run ./cmd/plugin-pack build-index --root . --out dist/plugins --index registry/index.json`（或使用 `emit-specs` 导出 Layer-1 声明式发布规格到外部临时目录，零污染源码树）。
+- **云端发布单款或全量插件**：手动触发 `.github/workflows/release-plugin.yml`（默认 `dry_run=true` 预演，可选 `plugin_id`、`force`、`core_ref`），由仓内适配层（`cmd/plugin-pack emit-specs` + `tools/release/publish-plugins.mjs`）直接调用 Layer-1 `eucli-projects/release-workflows` 原子执行本仓 GitHub Releases 上传（标签 `<plugin-id>-v<version>`）、乐观锁更新本仓 `registry/index.json`、失败自动回滚与远端下载复核。
 
 ## 完整总目录
 
