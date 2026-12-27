@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T17:00:56Z",
+  "updatedAt": "2026-12-27T17:46:28Z",
   "plugins": [
     {
       "id": "anysearch",
@@ -107,6 +107,44 @@
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/brave-v1.0.0/brave-1.0.0-any.zip",
               "sha256": "b6dbd4ef3be212e8cf048b569ae0a8196e81408284187510e652655ccba104c2",
               "size": 1129,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek Search",
+      "description": "DeepSeek 官方自研网页搜索（高密度长摘要、相关性评分、可选完整正文与极低单次成本）",
+      "kind": "declarative",
+      "capabilities": [
+        "search"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "academic",
+        "community",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T17:46:28Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/deepseek-v1.0.0/deepseek-1.0.0-any.zip",
+              "sha256": "4239975a2c8e693cd05ccde25c4e3ef835939b87f13a036efcccab1a74947fbc",
+              "size": 1139,
               "format": "zip"
             }
           ]
