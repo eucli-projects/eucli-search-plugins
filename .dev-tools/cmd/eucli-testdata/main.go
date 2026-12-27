@@ -9,7 +9,7 @@ import (
 	"os"
 	"strings"
 
-	"eucli-test-base-devtools/common/testdatagen"
+	"eucli-search-plugins-devtools/common/testdatagen"
 )
 
 type multiString []string

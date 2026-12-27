@@ -1,0 +1,25 @@
+{
+  "protocolVersion": 1,
+  "id": "serper",
+  "name": "Serper",
+  "description": "Serper 高速 Google SERP、新闻与 Google Scholar 题录检索",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["search"],
+  "modes": ["general", "news", "scholar", "academic", "deep"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "1.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["SERPER_API_KEY"],
+    "configKey": "serper"
+  },
+  "limits": {
+    "defaultMaxResults": 10,
+    "maxResults": 100
+  },
+  "costHintUsd": 0.001
+}

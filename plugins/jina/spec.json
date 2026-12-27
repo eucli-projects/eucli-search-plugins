@@ -1,0 +1,45 @@
+{
+  "baseUrl": "https://s.jina.ai",
+  "operations": {
+    "search": {
+      "method": "GET",
+      "path": "/{queryEncoded}",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "response": {
+        "itemsPath": ["data"],
+        "fields": {
+          "title": ["title"],
+          "url": ["url"],
+          "snippet": ["description", "content"],
+          "content": ["content"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    },
+    "extract": {
+      "method": "GET",
+      "path": "https://r.jina.ai/{url}",
+      "headers": {
+        "Accept": "text/plain"
+      },
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "response": {
+        "plainTextBody": true,
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

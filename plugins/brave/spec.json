@@ -1,0 +1,39 @@
+{
+  "baseUrl": "https://api.search.brave.com",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "search": {
+      "method": "GET",
+      "path": "/res/v1/web/search",
+      "authHeader": {
+        "name": "X-Subscription-Token"
+      },
+      "queryParams": [
+        { "name": "q", "value": "{query}" },
+        { "name": "count", "value": "{maxResults}", "omitEmpty": true },
+        { "name": "country", "value": "{country}", "omitEmpty": true },
+        { "name": "search_lang", "value": "{language}", "omitEmpty": true },
+        { "name": "freshness", "value": "{timeRange}", "omitEmpty": true }
+      ],
+      "modeOverrides": {
+        "news": {
+          "path": "/res/v1/news/search"
+        }
+      },
+      "response": {
+        "itemsPath": ["web.results", "results"],
+        "fields": {
+          "title": ["title"],
+          "url": ["url"],
+          "snippet": ["description"],
+          "publishedAt": ["age", "page_age"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

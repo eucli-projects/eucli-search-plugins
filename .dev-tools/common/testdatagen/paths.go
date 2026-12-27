@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"strings"
 
-	"eucli-test-base-devtools/common/toolutil"
+	"eucli-search-plugins-devtools/common/toolutil"
 )
 
 // ValidateSafeTargetDir enforces the full union of safety guards before any write or clean:

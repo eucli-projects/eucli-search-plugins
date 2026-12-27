@@ -1,0 +1,24 @@
+{
+  "protocolVersion": 1,
+  "id": "jina",
+  "name": "Jina Search & Reader",
+  "description": "Jina AI 网页搜索与 Reader 正文提取（支持免 Key 低频调用或 Bearer 密钥提额）",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["search", "extract"],
+  "modes": ["general", "academic", "extract", "deep"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "1.0.0"
+  },
+  "auth": {
+    "required": false,
+    "allowAnonymous": true,
+    "envVars": ["JINA_API_KEY"],
+    "configKey": "jina"
+  },
+  "limits": {
+    "defaultMaxResults": 5,
+    "maxResults": 10
+  }
+}

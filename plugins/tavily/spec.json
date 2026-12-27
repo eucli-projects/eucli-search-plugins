@@ -1,0 +1,62 @@
+{
+  "baseUrl": "https://api.tavily.com",
+  "operations": {
+    "search": {
+      "method": "POST",
+      "path": "/search",
+      "authBodyField": "api_key",
+      "bodyTemplate": {
+        "query": "{query}",
+        "max_results": "$maxResults",
+        "search_depth": "{searchDepth}",
+        "topic": "{topic}",
+        "include_answer": "$includeAnswer",
+        "country": "{country}",
+        "time_range": "{timeRange}",
+        "start_date": "{startDate}",
+        "end_date": "{endDate}"
+      },
+      "modeOverrides": {
+        "news": {
+          "bodyFields": {
+            "topic": "news"
+          }
+        },
+        "deep": {
+          "bodyFields": {
+            "search_depth": "advanced"
+          }
+        }
+      },
+      "response": {
+        "itemsPath": ["results"],
+        "answerPath": ["answer"],
+        "fields": {
+          "title": ["title"],
+          "url": ["url"],
+          "snippet": ["content"],
+          "content": ["raw_content", "content"],
+          "score": ["score"],
+          "publishedAt": ["published_date"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402, 432],
+        "rateLimitStatusCodes": [429]
+      }
+    },
+    "extract": {
+      "method": "POST",
+      "path": "/extract",
+      "authBodyField": "api_key",
+      "bodyTemplate": {
+        "urls": "$urls"
+      },
+      "response": {
+        "extractContentPath": ["results.0.raw_content"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402, 432],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

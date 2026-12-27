@@ -1,0 +1,43 @@
+{
+  "baseUrl": "https://google.serper.dev",
+  "operations": {
+    "search": {
+      "method": "POST",
+      "path": "/search",
+      "authHeader": {
+        "name": "X-API-KEY"
+      },
+      "bodyTemplate": {
+        "q": "{query}",
+        "num": "$maxResults",
+        "gl": "{country}",
+        "hl": "{language}"
+      },
+      "modeOverrides": {
+        "news": {
+          "path": "/news"
+        },
+        "scholar": {
+          "path": "/scholar"
+        },
+        "academic": {
+          "path": "/scholar"
+        }
+      },
+      "response": {
+        "itemsPath": ["organic", "news"],
+        "answerPath": ["answerBox.answer", "answerBox.snippet"],
+        "creditsPath": ["credits"],
+        "fields": {
+          "title": ["title"],
+          "url": ["link"],
+          "snippet": ["snippet"],
+          "publishedAt": ["date", "year"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

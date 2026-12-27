@@ -7,7 +7,7 @@ import (
 	"sync"
 	"time"
 
-	"eucli-test-base-devtools/common/toolutil"
+	"eucli-search-plugins-devtools/common/toolutil"
 )
 
 const (

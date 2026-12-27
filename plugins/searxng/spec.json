@@ -1,0 +1,37 @@
+{
+  "baseUrl": "http://127.0.0.1:8080",
+  "headers": {
+    "Accept": "application/json"
+  },
+  "operations": {
+    "search": {
+      "method": "GET",
+      "path": "/search",
+      "queryParams": [
+        { "name": "q", "value": "{query}" },
+        { "name": "format", "value": "json" },
+        { "name": "language", "value": "{language}", "omitEmpty": true },
+        { "name": "time_range", "value": "{timeRange}", "omitEmpty": true }
+      ],
+      "modeOverrides": {
+        "news": {
+          "queryParams": [{ "name": "categories", "value": "news" }]
+        },
+        "academic": {
+          "queryParams": [{ "name": "categories", "value": "science" }]
+        }
+      },
+      "response": {
+        "itemsPath": ["results"],
+        "fields": {
+          "title": ["title"],
+          "url": ["url"],
+          "snippet": ["content"],
+          "publishedAt": ["publishedDate"],
+          "score": ["score"]
+        },
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

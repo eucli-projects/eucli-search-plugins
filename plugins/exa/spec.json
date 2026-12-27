@@ -1,0 +1,50 @@
+{
+  "baseUrl": "https://api.exa.ai",
+  "operations": {
+    "search": {
+      "method": "POST",
+      "path": "/search",
+      "authHeader": {
+        "name": "x-api-key"
+      },
+      "bodyTemplate": {
+        "query": "{query}",
+        "numResults": "$maxResults",
+        "type": "auto",
+        "startPublishedDate": "{startDate}",
+        "endPublishedDate": "{endDate}",
+        "contents": {
+          "text": true
+        }
+      },
+      "modeOverrides": {
+        "academic": {
+          "bodyFields": {
+            "category": "research paper"
+          }
+        },
+        "news": {
+          "bodyFields": {
+            "category": "news"
+          }
+        }
+      },
+      "response": {
+        "itemsPath": ["results"],
+        "costPath": ["costDollars.total"],
+        "fields": {
+          "title": ["title"],
+          "url": ["url"],
+          "snippet": ["highlights", "text"],
+          "content": ["text"],
+          "publishedAt": ["publishedDate"],
+          "author": ["author"],
+          "score": ["score"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

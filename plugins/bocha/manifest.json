@@ -1,0 +1,24 @@
+{
+  "protocolVersion": 1,
+  "id": "bocha",
+  "name": "Bocha（博查）",
+  "description": "博查中文 AI 搜索引擎（支持时效过滤、摘要生成与高质量中文网页召回）",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["search"],
+  "modes": ["general", "news", "community", "deep"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "1.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["BOCHA_API_KEY"],
+    "configKey": "bocha"
+  },
+  "limits": {
+    "defaultMaxResults": 8,
+    "maxResults": 50
+  }
+}

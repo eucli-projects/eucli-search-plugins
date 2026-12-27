@@ -1,3 +1,3 @@
-module eucli-test-base-devtools
+module eucli-search-plugins-devtools
 
 go 1.24
