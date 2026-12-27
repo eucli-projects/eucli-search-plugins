@@ -3,7 +3,7 @@
   "id": "anysearch",
   "name": "AnySearch",
   "description": "AnySearch 实时统一搜索（支持匿名与 Key、垂直领域过滤、标签与中英文区域）",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "declarative",
   "capabilities": ["search"],
   "modes": ["general", "news", "academic", "community", "deep"],
@@ -20,5 +20,6 @@
   "limits": {
     "defaultMaxResults": 8,
     "maxResults": 100
-  }
+  },
+  "guide": "guide.md"
 }

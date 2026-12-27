@@ -1,6 +1,8 @@
 package tests
 
 import (
+	"archive/zip"
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -94,6 +96,20 @@ func TestDeterministicPackAndRegistryIndexIntegrity(t *testing.T) {
 		sumB := sha256.Sum256(rawB)
 		if hex.EncodeToString(sumA[:]) != hex.EncodeToString(sumB[:]) {
 			t.Fatalf("non-deterministic archive %s: %x != %x", f.Name(), sumA, sumB)
+		}
+		zr, err := zip.NewReader(bytes.NewReader(rawA), int64(len(rawA)))
+		if err != nil {
+			t.Fatalf("open zip %s failed: %v", f.Name(), err)
+		}
+		hasGuide := false
+		for _, zf := range zr.File {
+			if zf.Name == "guide.md" {
+				hasGuide = true
+				break
+			}
+		}
+		if !hasGuide {
+			t.Fatalf("packed plugin archive %s missing bundled guide.md", f.Name())
 		}
 	}
 

@@ -3,7 +3,7 @@
   "id": "searxng",
   "name": "SearXNG",
   "description": "自托管 SearXNG 元搜索引擎（免 API Key，支持自定义实例地址与通用/新闻/学术分类）",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "declarative",
   "capabilities": ["search"],
   "modes": ["general", "news", "academic", "deep"],
@@ -22,5 +22,6 @@
   },
   "configDefaults": {
     "baseUrl": "http://127.0.0.1:8080"
-  }
+  },
+  "guide": "guide.md"
 }

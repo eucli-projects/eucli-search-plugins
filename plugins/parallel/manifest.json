@@ -3,7 +3,7 @@
   "id": "parallel",
   "name": "Parallel",
   "description": "Parallel 面向 AI Agent 的低延迟高摘录密度网页搜索",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "declarative",
   "capabilities": ["search"],
   "modes": ["general", "news", "academic", "deep"],
@@ -18,8 +18,8 @@
     "configKey": "parallel"
   },
   "limits": {
-    "defaultMaxResults": 10,
+    "defaultMaxResults": 8,
     "maxResults": 20
   },
-  "costHintUsd": 0.001
+  "guide": "guide.md"
 }

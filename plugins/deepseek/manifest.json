@@ -3,7 +3,7 @@
   "id": "deepseek",
   "name": "DeepSeek Search",
   "description": "DeepSeek 官方自研网页搜索（高密度长摘要、相关性评分、可选完整正文与极低单次成本）",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "kind": "declarative",
   "capabilities": ["search"],
   "modes": ["general", "news", "academic", "community", "deep"],
@@ -21,5 +21,20 @@
     "defaultMaxResults": 10,
     "maxResults": 50
   },
-  "costHintUsd": 0.00075
+  "costHintUsd": 0.00075,
+  "options": [
+    {
+      "name": "ori_question",
+      "type": "string",
+      "scope": "request",
+      "description": "触发搜索时的原始自然语言问题，帮助 DeepSeek 后端更精准理解检索意图与重排"
+    },
+    {
+      "name": "localization",
+      "type": "string",
+      "scope": "request",
+      "description": "用于优先返回本地化结果的 IP 地址（如 1.2.3.4）"
+    }
+  ],
+  "guide": "guide.md"
 }

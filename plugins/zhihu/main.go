@@ -16,7 +16,7 @@ import (
 const (
 	protocolVersion    = 1
 	pluginID           = "zhihu"
-	pluginVersion      = "1.0.0"
+	pluginVersion      = "1.1.0"
 	defaultBaseURL     = "https://developer.zhihu.com"
 	searchTypeSite     = "zhihu_search"
 	searchTypeGlobal   = "global_search"

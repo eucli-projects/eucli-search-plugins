@@ -3,7 +3,7 @@
   "id": "brave",
   "name": "Brave Search",
   "description": "Brave 独立索引网页与新闻搜索（低延迟、高配额）",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "declarative",
   "capabilities": ["search"],
   "modes": ["general", "news", "deep"],
@@ -21,5 +21,5 @@
     "defaultMaxResults": 10,
     "maxResults": 20
   },
-  "costHintUsd": 0.005
+  "guide": "guide.md"
 }
