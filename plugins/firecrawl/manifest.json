@@ -3,7 +3,7 @@
   "id": "firecrawl",
   "name": "Firecrawl",
   "description": "Firecrawl 网页搜索与动态页面 Markdown 正文提取（支持反爬渲染页）",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "declarative",
   "capabilities": ["search", "extract"],
   "modes": ["general", "news", "extract", "deep"],
@@ -20,5 +20,6 @@
   "limits": {
     "defaultMaxResults": 5,
     "maxResults": 20
-  }
+  },
+  "guide": "guide.md"
 }

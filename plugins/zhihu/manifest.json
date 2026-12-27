@@ -3,7 +3,7 @@
   "id": "zhihu",
   "name": "Zhihu（知乎搜索）",
   "description": "知乎开放平台原生 Go 可执行搜索插件（支持动态时间戳签名、站内问答与全局双模式、点赞评论元数据）",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "executable",
   "capabilities": ["search"],
   "modes": ["community", "general", "deep"],
@@ -25,6 +25,17 @@
     "baseUrl": "https://developer.zhihu.com",
     "zhihuSearchType": "zhihu_search"
   },
+  "options": [
+    {
+      "name": "zhihuSearchType",
+      "type": "enum",
+      "scope": "both",
+      "default": "zhihu_search",
+      "enum": ["zhihu_search", "global_search", "site", "global"],
+      "description": "切换知乎站内问答搜索（上限 10 条，带赞同/评论数）或全网聚合搜索（上限 20 条）"
+    }
+  ],
+  "guide": "guide.md",
   "binaries": [
     { "goos": "windows", "goarch": "amd64", "path": "bin/zhihu.exe" },
     { "goos": "linux", "goarch": "amd64", "path": "bin/zhihu" },

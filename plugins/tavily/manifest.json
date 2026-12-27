@@ -3,7 +3,7 @@
   "id": "tavily",
   "name": "Tavily",
   "description": "Tavily AI 搜索与单页正文提取（支持深度档位、新闻/财经主题、直接答案与日期过滤）",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "kind": "declarative",
   "capabilities": ["search", "extract"],
   "modes": ["general", "news", "academic", "extract", "deep"],
@@ -21,5 +21,6 @@
     "defaultMaxResults": 5,
     "maxResults": 20
   },
-  "costHintUsd": 0.008
+  "costHintUsd": 0.008,
+  "guide": "guide.md"
 }

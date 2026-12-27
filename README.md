@@ -18,6 +18,17 @@
 | [插件开发与发布指南](docs/development.md) | 声明式与可执行插件编写、确定性打包、静态索引维护与独立发版流 | 开发新插件、本地打包或准备发布插件版本时 |
 | [测试与验证说明](docs/testing.md) | 本仓分层验证体系与测试底座消费说明 | 排查或扩充仓库级测试验证原子时 |
 
+#### 官方插件实战指南一跳直达（随包分发，同步挂载至 `esearch guide plugin:<id>`）
+
+| 插件指南 | 适用定位 | 插件指南 | 适用定位 |
+| --- | --- | --- | --- |
+| [AnySearch 指南](plugins/anysearch/guide.md) | 实时统一搜索、领域/标签过滤与匿名试用 | [Jina 指南](plugins/jina/guide.md) | 搜索与 Reader 正文读取（支持免 Key） |
+| [Bocha 指南](plugins/bocha/guide.md) | 中文高密度网页摘要与国内资讯检索 | [Parallel 指南](plugins/parallel/guide.md) | 面向 AI Agent 的低延迟高摘录检索 |
+| [Brave 指南](plugins/brave/guide.md) | 独立全网索引与低延迟新闻搜索 | [SearXNG 指南](plugins/searxng/guide.md) | 零费用自托管元搜索引擎 |
+| [DeepSeek 指南](plugins/deepseek/guide.md) | 官方自研网页搜索、重排分与极低单价 | [Serper 指南](plugins/serper/guide.md) | 高速 Google SERP、新闻与 Scholar 题录 |
+| [Exa 指南](plugins/exa/guide.md) | 神经语义搜索、英文技术文档与论文 | [Tavily 指南](plugins/tavily/guide.md) | AI 搜索、直接答案、日期窗口与正文提取 |
+| [Firecrawl 指南](plugins/firecrawl/guide.md) | 网页搜索与动态 SPA 页面 Markdown 提取 | [Zhihu 指南](plugins/zhihu/guide.md) | 知乎站内问答（赞同/评论）与全局双模搜索 |
+
 ### 二、开发与治理支撑底座（[开发工具总索引](.dev-tools/README.md)）
 
 | 模块 / 工具 | 干嘛的 | 什么时候翻阅 |

@@ -3,7 +3,20 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"os"
+	"path/filepath"
+	"regexp"
 	"strings"
+)
+
+var (
+	optionNameRe          = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$`)
+	requiredGuideHeadings = []string{
+		"## 一、定位与适用场景",
+		"## 二、支持参数与专属选项",
+		"## 三、配额、计费与避坑要点",
+		"## 四、常用调用示例",
+	}
 )
 
 type declarativeSpecDoc struct {
@@ -90,6 +103,155 @@ func validateDeclarativeSpec(m manifestDoc, rawSpec []byte) error {
 			return err
 		}
 	}
+	return validateDeclarativeOptionSync(m, spec)
+}
+
+func validatePluginOptionsAndGuide(dir string, m manifestDoc) error {
+	if err := validateOptionSpecs(m.ID, m.Options); err != nil {
+		return err
+	}
+	return validatePluginGuide(dir, m)
+}
+
+func validateOptionSpecs(pluginID string, opts []optionSpecDoc) error {
+	seen := make(map[string]bool, len(opts))
+	for _, opt := range opts {
+		name := strings.TrimSpace(opt.Name)
+		if !optionNameRe.MatchString(name) {
+			return fmt.Errorf("PLUG-05: 插件 %q 选项名 %q 格式非法", pluginID, opt.Name)
+		}
+		if seen[name] {
+			return fmt.Errorf("PLUG-05: 插件 %q 重复声明选项 %q", pluginID, name)
+		}
+		seen[name] = true
+		if strings.TrimSpace(opt.Description) == "" {
+			return fmt.Errorf("PLUG-05: 插件 %q 选项 %q 缺少 description", pluginID, name)
+		}
+		switch strings.ToLower(strings.TrimSpace(opt.Type)) {
+		case "string", "int", "bool":
+		case "enum":
+			if len(opt.Enum) == 0 {
+				return fmt.Errorf("PLUG-05: 插件 %q 枚举选项 %q 缺少 enum 取值表", pluginID, name)
+			}
+		default:
+			return fmt.Errorf("PLUG-05: 插件 %q 选项 %q 类型 %q 非法", pluginID, name, opt.Type)
+		}
+		switch strings.ToLower(strings.TrimSpace(opt.Scope)) {
+		case "", "request", "config", "both":
+		default:
+			return fmt.Errorf("PLUG-05: 插件 %q 选项 %q 作用域 %q 非法", pluginID, name, opt.Scope)
+		}
+	}
+	return nil
+}
+
+func validateDeclarativeOptionSync(m manifestDoc, spec declarativeSpecDoc) error {
+	usedOpts := collectReferencedOptionKeys(spec)
+	declaredReq := make(map[string]bool, len(m.Options))
+	for _, opt := range m.Options {
+		scope := strings.ToLower(strings.TrimSpace(opt.Scope))
+		if scope == "" || scope == "request" || scope == "both" {
+			declaredReq[strings.TrimSpace(opt.Name)] = true
+		}
+	}
+	for used := range usedOpts {
+		if !declaredReq[used] {
+			return fmt.Errorf("PLUG-05: 插件 %q 的 spec.json 引用了选项 %q，但 manifest.json 未在 options 中声明", m.ID, used)
+		}
+	}
+	for decl := range declaredReq {
+		if !usedOpts[decl] {
+			return fmt.Errorf("PLUG-05: 插件 %q 的 manifest.json 声明了请求选项 %q，但 spec.json 未实际绑定", m.ID, decl)
+		}
+	}
+	return nil
+}
+
+func collectReferencedOptionKeys(spec declarativeSpecDoc) map[string]bool {
+	vals := []string{}
+	for _, v := range spec.Headers {
+		vals = append(vals, v)
+	}
+	for _, op := range spec.Operations {
+		vals = append(vals, collectOpStringValues(op)...)
+		for _, v := range op.Headers {
+			vals = append(vals, v)
+		}
+		for _, ov := range op.ModeOverrides {
+			vals = append(vals, ov.Path)
+			for _, qp := range ov.QueryParams {
+				vals = append(vals, qp.Value)
+			}
+			collectAnyStrings(ov.BodyFields, &vals)
+		}
+	}
+	out := map[string]bool{}
+	for _, s := range vals {
+		if strings.HasPrefix(s, "$option:") {
+			if k := strings.TrimSpace(strings.TrimPrefix(s, "$option:")); k != "" {
+				out[k] = true
+			}
+		}
+		for i := 0; i < len(s); {
+			openIdx := strings.IndexByte(s[i:], '{')
+			if openIdx < 0 {
+				break
+			}
+			rest := s[i+openIdx+1:]
+			closeIdx := strings.IndexByte(rest, '}')
+			if closeIdx < 0 {
+				break
+			}
+			key := rest[:closeIdx]
+			if strings.HasPrefix(key, "option.") {
+				if optName := strings.TrimSpace(strings.TrimPrefix(key, "option.")); optName != "" {
+					out[optName] = true
+				}
+			}
+			i += openIdx + 1 + closeIdx + 1
+		}
+	}
+	return out
+}
+
+func validatePluginGuide(dir string, m manifestDoc) error {
+	rel := strings.TrimSpace(m.Guide)
+	if rel == "" {
+		return fmt.Errorf("PLUG-06: 官方插件 %q 必须在 manifest.json 中声明统一指南字段 guide（如 \"guide.md\"）", m.ID)
+	}
+	if strings.Contains(rel, "..") || filepath.IsAbs(rel) || strings.HasPrefix(rel, "/") || strings.HasPrefix(rel, `\`) {
+		return fmt.Errorf("PLUG-06: 插件 %q 的 guide 路径 %q 非法", m.ID, rel)
+	}
+	raw, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(rel)))
+	if err != nil {
+		return fmt.Errorf("PLUG-06: 插件 %q 缺少指南文档 %q: %w", m.ID, rel, err)
+	}
+	return validateGuideContent(m.ID, string(raw))
+}
+
+func validateGuideContent(pluginID, content string) error {
+	clean := strings.TrimSpace(strings.ReplaceAll(content, "\r\n", "\n"))
+	if clean == "" {
+		return fmt.Errorf("PLUG-06: 插件 %q 的指南文档不能为空", pluginID)
+	}
+	for _, heading := range requiredGuideHeadings {
+		if !strings.Contains(clean, heading) {
+			return fmt.Errorf("PLUG-06: 插件 %q 的指南文档缺少统一标准章节标题 %q", pluginID, heading)
+		}
+	}
+	return nil
+}
+
+func attachPluginGuideFile(dir string, m manifestDoc, zipFiles map[string][]byte) error {
+	rel := strings.TrimSpace(m.Guide)
+	if rel == "" {
+		return nil
+	}
+	raw, err := os.ReadFile(filepath.Join(dir, filepath.FromSlash(rel)))
+	if err != nil {
+		return fmt.Errorf("读取插件 %q 指南文件 %q 失败: %w", m.ID, rel, err)
+	}
+	zipFiles[filepath.ToSlash(rel)] = raw
 	return nil
 }
 

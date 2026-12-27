@@ -19,18 +19,31 @@ import (
 )
 
 type manifestDoc struct {
-	ProtocolVersion  int            `json:"protocolVersion"`
-	ID               string         `json:"id"`
-	Name             string         `json:"name"`
-	Description      string         `json:"description"`
-	Version          string         `json:"version"`
-	Kind             string         `json:"kind"`
-	Capabilities     []string       `json:"capabilities"`
-	Modes            []string       `json:"modes"`
-	CLICompatibility map[string]any `json:"cliCompatibility,omitempty"`
-	Binaries         []binaryTarget `json:"binaries,omitempty"`
-	StopTimeoutMs    int            `json:"stopTimeoutMs,omitempty"`
-	Limits           map[string]int `json:"limits"`
+	ProtocolVersion  int             `json:"protocolVersion"`
+	ID               string          `json:"id"`
+	Name             string          `json:"name"`
+	Description      string          `json:"description"`
+	Version          string          `json:"version"`
+	Kind             string          `json:"kind"`
+	Capabilities     []string        `json:"capabilities"`
+	Modes            []string        `json:"modes"`
+	CLICompatibility map[string]any  `json:"cliCompatibility,omitempty"`
+	Binaries         []binaryTarget  `json:"binaries,omitempty"`
+	StopTimeoutMs    int             `json:"stopTimeoutMs,omitempty"`
+	Limits           map[string]int  `json:"limits"`
+	Options          []optionSpecDoc `json:"options,omitempty"`
+	Guide            string          `json:"guide,omitempty"`
+}
+
+type optionSpecDoc struct {
+	Name        string   `json:"name"`
+	Type        string   `json:"type"`
+	Scope       string   `json:"scope,omitempty"`
+	Required    bool     `json:"required,omitempty"`
+	Default     string   `json:"default,omitempty"`
+	Enum        []string `json:"enum,omitempty"`
+	Description string   `json:"description"`
+	Example     string   `json:"example,omitempty"`
 }
 
 type binaryTarget struct {
@@ -217,6 +230,9 @@ func validatePluginDir(dir string) error {
 	if len(m.Capabilities) == 0 || len(m.Modes) == 0 {
 		return fmt.Errorf("插件 %q 缺少 capabilities 或 modes", m.ID)
 	}
+	if err := validatePluginOptionsAndGuide(dir, m); err != nil {
+		return err
+	}
 	switch m.Kind {
 	case "declarative":
 		rawSpec, err := os.ReadFile(filepath.Join(dir, "spec.json"))
@@ -285,12 +301,16 @@ func packDeclarative(dir, outDir string, m manifestDoc) (packedArtifact, error) 
 	if err != nil {
 		return packedArtifact{}, err
 	}
-	zipName := fmt.Sprintf("%s-%s-any.zip", m.ID, m.Version)
-	zipPath := filepath.Join(outDir, zipName)
-	data, sum, err := writeDeterministicZip(zipPath, map[string][]byte{
+	zipFiles := map[string][]byte{
 		"manifest.json": manifestRaw,
 		"spec.json":     specRaw,
-	})
+	}
+	if err := attachPluginGuideFile(dir, m, zipFiles); err != nil {
+		return packedArtifact{}, err
+	}
+	zipName := fmt.Sprintf("%s-%s-any.zip", m.ID, m.Version)
+	zipPath := filepath.Join(outDir, zipName)
+	data, sum, err := writeDeterministicZip(zipPath, zipFiles)
 	if err != nil {
 		return packedArtifact{}, err
 	}
@@ -339,12 +359,16 @@ func packExecutable(root, dir, outDir string, m manifestDoc, currentOnly bool) (
 		if err != nil {
 			return nil, err
 		}
-		zipName := fmt.Sprintf("%s-%s-%s-%s.zip", m.ID, m.Version, target.GOOS, target.GOARCH)
-		zipPath := filepath.Join(outDir, zipName)
-		data, sum, err := writeDeterministicZip(zipPath, map[string][]byte{
+		zipFiles := map[string][]byte{
 			"manifest.json": manifestRaw,
 			target.Path:     binBytes,
-		})
+		}
+		if err := attachPluginGuideFile(dir, m, zipFiles); err != nil {
+			return nil, err
+		}
+		zipName := fmt.Sprintf("%s-%s-%s-%s.zip", m.ID, m.Version, target.GOOS, target.GOARCH)
+		zipPath := filepath.Join(outDir, zipName)
+		data, sum, err := writeDeterministicZip(zipPath, zipFiles)
 		if err != nil {
 			return nil, err
 		}

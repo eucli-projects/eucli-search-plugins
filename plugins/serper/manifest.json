@@ -3,7 +3,7 @@
   "id": "serper",
   "name": "Serper",
   "description": "Serper 高速 Google SERP、新闻与 Google Scholar 题录检索",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "declarative",
   "capabilities": ["search"],
   "modes": ["general", "news", "scholar", "academic", "deep"],
@@ -21,5 +21,5 @@
     "defaultMaxResults": 10,
     "maxResults": 100
   },
-  "costHintUsd": 0.001
+  "guide": "guide.md"
 }

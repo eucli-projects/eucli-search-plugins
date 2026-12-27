@@ -3,7 +3,7 @@
   "id": "exa",
   "name": "Exa",
   "description": "Exa 神经语义搜索（擅长技术文档、学术论文、代码与深度召回）",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "kind": "declarative",
   "capabilities": ["search"],
   "modes": ["general", "news", "academic", "deep"],
@@ -21,5 +21,6 @@
     "defaultMaxResults": 8,
     "maxResults": 100
   },
-  "costHintUsd": 0.007
+  "costHintUsd": 0.005,
+  "guide": "guide.md"
 }
