@@ -115,3 +115,25 @@ func TestDeterministicPackAndRegistryIndexIntegrity(t *testing.T) {
 		t.Fatalf("expected 11 plugins in generated index, got %+v", parsed)
 	}
 }
+
+func TestTavilySpecMapsIncludeRawContent(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("..", "plugins", "tavily", "spec.json"))
+	if err != nil {
+		t.Fatalf("read tavily spec failed: %v", err)
+	}
+	var spec struct {
+		Operations map[string]struct {
+			BodyTemplate map[string]any `json:"bodyTemplate"`
+		} `json:"operations"`
+	}
+	if err := json.Unmarshal(raw, &spec); err != nil {
+		t.Fatalf("unmarshal tavily spec failed: %v", err)
+	}
+	searchOp, ok := spec.Operations["search"]
+	if !ok {
+		t.Fatal("tavily spec missing search operation")
+	}
+	if got := searchOp.BodyTemplate["include_raw_content"]; got != "$includeContent" {
+		t.Fatalf("expected tavily bodyTemplate.include_raw_content == $includeContent, got %v", got)
+	}
+}
