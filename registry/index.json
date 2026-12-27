@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T10:11:43Z",
+  "updatedAt": "2026-12-27T10:28:46Z",
   "plugins": [
     {
       "id": "anysearch",
@@ -26,14 +26,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/anysearch-v1.0.0/anysearch-1.0.0-any.zip",
-              "sha256": "b9b1a02bbb56214c72f6e5b11eabb627e26a65a1f074e7d55909fd49d9032776",
-              "size": 1133,
+              "sha256": "a06e40760657ac5ab8dbc173125a05995fc43bb1f6d1a8c5967a210855340077",
+              "size": 1124,
               "format": "zip"
             }
           ]
@@ -63,14 +63,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/bocha-v1.0.0/bocha-1.0.0-any.zip",
-              "sha256": "59e1af5cc6a2cd4a2a9d9a90a71356d6bdd79b98593ee233b1425fdcf7beb4d0",
-              "size": 1127,
+              "sha256": "a499dd1d5492b77b5929f3a8d9312a6fa43bc8c141e5548d959aba7831464b00",
+              "size": 1118,
               "format": "zip"
             }
           ]
@@ -99,14 +99,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/brave-v1.0.0/brave-1.0.0-any.zip",
-              "sha256": "35dd4caa2f76efb8cefb362fa9106802a7055278d8bed79879ca2119aaa0f920",
-              "size": 1135,
+              "sha256": "b6dbd4ef3be212e8cf048b569ae0a8196e81408284187510e652655ccba104c2",
+              "size": 1129,
               "format": "zip"
             }
           ]
@@ -136,14 +136,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/exa-v1.0.0/exa-1.0.0-any.zip",
-              "sha256": "58633454277766c9b23441b0123f686328f9e360623c2ac55cc0f7db77cc6426",
-              "size": 1159,
+              "sha256": "bd0741c6ee7b511a5899489992a0e18a1ad20932462044a6c843e99c45637b69",
+              "size": 1148,
               "format": "zip"
             }
           ]
@@ -174,14 +174,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/firecrawl-v1.0.0/firecrawl-1.0.0-any.zip",
-              "sha256": "b18f065d969c8088ffa12843dfb9f3c88a1392dc020234904b0c02c86a9e49fe",
-              "size": 1124,
+              "sha256": "cf9b485020584834898905bf0ee235e0716cdacfed175cae457531860b8c34aa",
+              "size": 1113,
               "format": "zip"
             }
           ]
@@ -212,14 +212,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/jina-v1.0.0/jina-1.0.0-any.zip",
-              "sha256": "bb476733c6cafb43608ad9f5ce1f1ac1a11650ac8f18ba772a85cc0f6ce5d40f",
-              "size": 1062,
+              "sha256": "2c07e7aa2807a992ff4814f2832da9c820cbe3de45ba8998cb70263bacfe841f",
+              "size": 1059,
               "format": "zip"
             }
           ]
@@ -249,14 +249,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/parallel-v1.0.0/parallel-1.0.0-any.zip",
-              "sha256": "4e865dac8de7cb0dbf66ebb54ba1f46786bd4ec0a829e1c63a8ee4e7448e2abb",
-              "size": 985,
+              "sha256": "0d2d316ffc6f769a7c9834b3d3a8a5d7cf9d328fa76551ee771c76d593d2576b",
+              "size": 984,
               "format": "zip"
             }
           ]
@@ -286,14 +286,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/searxng-v1.0.0/searxng-1.0.0-any.zip",
-              "sha256": "f1e7168e08473c83c0025a1cc6c376fadee041ac0319dcc37af718575d29d14c",
-              "size": 1126,
+              "sha256": "6b3909609c716c29d1fa5b9a1594bdd212a7f40c7489f25e49fd3ae88e1238c7",
+              "size": 1121,
               "format": "zip"
             }
           ]
@@ -324,14 +324,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/serper-v1.0.0/serper-1.0.0-any.zip",
-              "sha256": "1043eeb47e53e4e31ae8dc3c1f67cef4ae716035e4657f4331feb3e99afee99d",
-              "size": 1072,
+              "sha256": "1e6a35b2b60aa1e163abcd5bf32f55093385b45041fceffd60eef757ccf2b444",
+              "size": 1065,
               "format": "zip"
             }
           ]
@@ -363,14 +363,14 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "any",
               "arch": "any",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/tavily-v1.0.0/tavily-1.0.0-any.zip",
-              "sha256": "8c49b0b08bdaa78760a1a338343964e3d2b388be469d130cb46e69c74aa37231",
-              "size": 1257,
+              "sha256": "2cf9963cc94f2f652850adb823f7033ec413a1b1d4956fd7de67ff954ec72d04",
+              "size": 1242,
               "format": "zip"
             }
           ]
@@ -399,30 +399,30 @@
             "maximumVersionExclusive": "1.0.0",
             "minimumVersion": "0.1.0"
           },
-          "publishedAt": "2026-12-27T10:11:43Z",
+          "publishedAt": "2026-12-27T10:28:46Z",
           "artifacts": [
             {
               "os": "windows",
               "arch": "amd64",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/zhihu-v1.0.0/zhihu-1.0.0-windows-amd64.zip",
-              "sha256": "6b3f2b0b399c13efc5dd7ac1280b0ea93125fe13b682a1ad6e016df8ee55c857",
-              "size": 3047507,
+              "sha256": "8f4a1377a0d776eb1400075f5d71e26aee9ffbdbe3ab08d6b03bc66406c8e1b7",
+              "size": 2579751,
               "format": "zip"
             },
             {
               "os": "linux",
               "arch": "amd64",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/zhihu-v1.0.0/zhihu-1.0.0-linux-amd64.zip",
-              "sha256": "6a482ebf40308fdf43b6c3e7dcce0a5174f6082d2c89803ab234a418ba513a60",
-              "size": 2964618,
+              "sha256": "b7c20e4f4a13dc5099e519c1aad67055778696401709d895f248fe1a218a4b31",
+              "size": 2527124,
               "format": "zip"
             },
             {
               "os": "linux",
               "arch": "arm64",
               "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/zhihu-v1.0.0/zhihu-1.0.0-linux-arm64.zip",
-              "sha256": "c0532542159877af087719465b8e3b9627a0d38bb3ea86bbc6e9546faa019dec",
-              "size": 2675317,
+              "sha256": "8c74db1b579c21d473283e056cbdade18911491265ab3beee0f90b78fc1fb6df",
+              "size": 2317766,
               "format": "zip"
             }
           ]
