@@ -223,12 +223,8 @@ func validatePluginDir(dir string) error {
 		if err != nil {
 			return fmt.Errorf("声明式插件 %q 缺少 spec.json: %w", m.ID, err)
 		}
-		var spec map[string]any
-		if err := json.Unmarshal(rawSpec, &spec); err != nil {
-			return fmt.Errorf("声明式插件 %q 的 spec.json 非法: %w", m.ID, err)
-		}
-		if _, ok := spec["operations"]; !ok {
-			return fmt.Errorf("声明式插件 %q 的 spec.json 缺少 operations", m.ID)
+		if err := validateDeclarativeSpec(m, rawSpec); err != nil {
+			return err
 		}
 	case "executable":
 		if len(m.Binaries) == 0 || m.StopTimeoutMs <= 0 {

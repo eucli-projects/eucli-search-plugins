@@ -9,6 +9,8 @@
 
 ## 二、本地验证与打包
 
+`plugin-pack validate` 自动执行声明式插件四项零误报静态契约校验：`PLUG-01`（协议占位符白名单）、`PLUG-02`（能力与输入绑定一致性）、`PLUG-03`（`modeOverrides` 模式声明核对）与 `PLUG-04`（`raw_content` 响应字段与请求开关联动校验）。
+
 ```powershell
 # 校验全部插件清单与规范
 go run ./cmd/plugin-pack validate --root .
