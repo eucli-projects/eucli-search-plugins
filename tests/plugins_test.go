@@ -166,9 +166,16 @@ func TestDeepSeekPluginSearchOnlyContract(t *testing.T) {
 			} `json:"authHeader"`
 			BodyTemplate map[string]any `json:"bodyTemplate"`
 			Response     struct {
-				ItemsPath            []string `json:"itemsPath"`
-				QuotaStatusCodes     []int    `json:"quotaStatusCodes"`
-				RateLimitStatusCodes []int    `json:"rateLimitStatusCodes"`
+				ItemsPath []string `json:"itemsPath"`
+				Fields    struct {
+					Snippet     []string `json:"snippet"`
+					Content     []string `json:"content"`
+					PublishedAt []string `json:"publishedAt"`
+					Author      []string `json:"author"`
+					Score       []string `json:"score"`
+				} `json:"fields"`
+				QuotaStatusCodes     []int `json:"quotaStatusCodes"`
+				RateLimitStatusCodes []int `json:"rateLimitStatusCodes"`
 			} `json:"response"`
 		} `json:"operations"`
 	}
@@ -202,6 +209,18 @@ func TestDeepSeekPluginSearchOnlyContract(t *testing.T) {
 	}
 	if len(op.Response.ItemsPath) == 0 || op.Response.ItemsPath[0] != "results" {
 		t.Fatalf("unexpected itemsPath: %v", op.Response.ItemsPath)
+	}
+	if len(op.Response.Fields.Snippet) == 0 || op.Response.Fields.Snippet[0] != "snippet" {
+		t.Fatalf("expected snippet to prefer concise 'snippet' field over long 'summary', got %v", op.Response.Fields.Snippet)
+	}
+	if len(op.Response.Fields.Score) == 0 || op.Response.Fields.Score[0] != "rerank_score" {
+		t.Fatalf("expected score to map live 'rerank_score' field, got %v", op.Response.Fields.Score)
+	}
+	if len(op.Response.Fields.PublishedAt) == 0 || op.Response.Fields.PublishedAt[0] != "date" {
+		t.Fatalf("expected publishedAt to map live 'date' field, got %v", op.Response.Fields.PublishedAt)
+	}
+	if len(op.Response.Fields.Author) == 0 || op.Response.Fields.Author[0] != "site_name" {
+		t.Fatalf("expected author to map live 'site_name' field, got %v", op.Response.Fields.Author)
 	}
 	if len(op.Response.QuotaStatusCodes) == 0 || op.Response.QuotaStatusCodes[0] != 402 {
 		t.Fatalf("expected 402 in quotaStatusCodes, got %v", op.Response.QuotaStatusCodes)
