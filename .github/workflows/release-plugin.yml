@@ -52,29 +52,48 @@ jobs:
             args+=(--plugin "$PLUGIN_ID")
           fi
           go run ./cmd/plugin-pack build-index "${args[@]}"
+          ls -lh dist/plugins
 
       - name: Upload plugin releases to this plugin repository (when not dry_run)
         if: ${{ !inputs.dry_run }}
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLUGIN_ID: ${{ inputs.plugin_id }}
         run: |
           set -euo pipefail
-          for f in dist/plugins/*.zip; do
-            base="$(basename "$f")"
-            plugin_id="$(echo "$base" | cut -d'-' -f1)"
-            ver="$(echo "$base" | cut -d'-' -f2)"
-            tag="${plugin_id}-v${ver}"
-            if gh release view "$tag" >/dev/null 2>&1; then
-              gh release upload "$tag" "$f" --clobber
-            else
-              gh release create "$tag" "$f" --title "$tag" --notes "Official search provider plugin release ${tag}"
+          while IFS=$'\t' read -r pid ver files_csv; do
+            if [ -n "$PLUGIN_ID" ] && [ "$pid" != "$PLUGIN_ID" ]; then
+              continue
             fi
-          done
+            tag="${pid}-v${ver}"
+            IFS=',' read -r -a file_list <<< "$files_csv"
+            upload_paths=()
+            for fname in "${file_list[@]}"; do
+              fpath="dist/plugins/${fname}"
+              test -f "$fpath"
+              upload_paths+=("$fpath")
+            done
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "${upload_paths[@]}" --clobber
+            else
+              gh release create "$tag" "${upload_paths[@]}" \
+                --title "$tag" \
+                --notes "Official esearch provider plugin release ${tag}"
+            fi
+          done < <(jq -r '
+            .plugins[]
+            | .id as $id
+            | .latestVersion as $ver
+            | (.versions[] | select(.version == $ver))
+            | [$id, $ver, ([.artifacts[] | (.url | split("/") | last)] | join(","))]
+            | @tsv
+          ' registry/index.json)
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add registry/index.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(registry): update static plugin index"
-            git push
+            git push origin HEAD:main
           fi
