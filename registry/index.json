@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27T10:11:43Z",
+  "plugins": [
+    {
+      "id": "anysearch",
+      "name": "AnySearch",
+      "description": "AnySearch 实时统一搜索（支持匿名与 Key、垂直领域过滤、标签与中英文区域）",
+      "kind": "declarative",
+      "capabilities": [
+        "search"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "academic",
+        "community",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/anysearch-v1.0.0/anysearch-1.0.0-any.zip",
+              "sha256": "b9b1a02bbb56214c72f6e5b11eabb627e26a65a1f074e7d55909fd49d9032776",
+              "size": 1133,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bocha",
+      "name": "Bocha（博查）",
+      "description": "博查中文 AI 搜索引擎（支持时效过滤、摘要生成与高质量中文网页召回）",
+      "kind": "declarative",
+      "capabilities": [
+        "search"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "community",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/bocha-v1.0.0/bocha-1.0.0-any.zip",
+              "sha256": "59e1af5cc6a2cd4a2a9d9a90a71356d6bdd79b98593ee233b1425fdcf7beb4d0",
+              "size": 1127,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brave",
+      "name": "Brave Search",
+      "description": "Brave 独立索引网页与新闻搜索（低延迟、高配额）",
+      "kind": "declarative",
+      "capabilities": [
+        "search"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/brave-v1.0.0/brave-1.0.0-any.zip",
+              "sha256": "35dd4caa2f76efb8cefb362fa9106802a7055278d8bed79879ca2119aaa0f920",
+              "size": 1135,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "description": "Exa 神经语义搜索（擅长技术文档、学术论文、代码与深度召回）",
+      "kind": "declarative",
+      "capabilities": [
+        "search"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "academic",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/exa-v1.0.0/exa-1.0.0-any.zip",
+              "sha256": "58633454277766c9b23441b0123f686328f9e360623c2ac55cc0f7db77cc6426",
+              "size": 1159,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "description": "Firecrawl 网页搜索与动态页面 Markdown 正文提取（支持反爬渲染页）",
+      "kind": "declarative",
+      "capabilities": [
+        "search",
+        "extract"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "extract",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/firecrawl-v1.0.0/firecrawl-1.0.0-any.zip",
+              "sha256": "b18f065d969c8088ffa12843dfb9f3c88a1392dc020234904b0c02c86a9e49fe",
+              "size": 1124,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jina",
+      "name": "Jina Search \u0026 Reader",
+      "description": "Jina AI 网页搜索与 Reader 正文提取（支持免 Key 低频调用或 Bearer 密钥提额）",
+      "kind": "declarative",
+      "capabilities": [
+        "search",
+        "extract"
+      ],
+      "modes": [
+        "general",
+        "academic",
+        "extract",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/jina-v1.0.0/jina-1.0.0-any.zip",
+              "sha256": "bb476733c6cafb43608ad9f5ce1f1ac1a11650ac8f18ba772a85cc0f6ce5d40f",
+              "size": 1062,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "name": "Parallel",
+      "description": "Parallel 面向 AI Agent 的低延迟高摘录密度网页搜索",
+      "kind": "declarative",
+      "capabilities": [
+        "search"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "academic",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/parallel-v1.0.0/parallel-1.0.0-any.zip",
+              "sha256": "4e865dac8de7cb0dbf66ebb54ba1f46786bd4ec0a829e1c63a8ee4e7448e2abb",
+              "size": 985,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "searxng",
+      "name": "SearXNG",
+      "description": "自托管 SearXNG 元搜索引擎（免 API Key，支持自定义实例地址与通用/新闻/学术分类）",
+      "kind": "declarative",
+      "capabilities": [
+        "search"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "academic",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/searxng-v1.0.0/searxng-1.0.0-any.zip",
+              "sha256": "f1e7168e08473c83c0025a1cc6c376fadee041ac0319dcc37af718575d29d14c",
+              "size": 1126,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serper",
+      "name": "Serper",
+      "description": "Serper 高速 Google SERP、新闻与 Google Scholar 题录检索",
+      "kind": "declarative",
+      "capabilities": [
+        "search"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "scholar",
+        "academic",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/serper-v1.0.0/serper-1.0.0-any.zip",
+              "sha256": "1043eeb47e53e4e31ae8dc3c1f67cef4ae716035e4657f4331feb3e99afee99d",
+              "size": 1072,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tavily",
+      "name": "Tavily",
+      "description": "Tavily AI 搜索与单页正文提取（支持深度档位、新闻/财经主题、直接答案与日期过滤）",
+      "kind": "declarative",
+      "capabilities": [
+        "search",
+        "extract"
+      ],
+      "modes": [
+        "general",
+        "news",
+        "academic",
+        "extract",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "any",
+              "arch": "any",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/tavily-v1.0.0/tavily-1.0.0-any.zip",
+              "sha256": "8c49b0b08bdaa78760a1a338343964e3d2b388be469d130cb46e69c74aa37231",
+              "size": 1257,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zhihu",
+      "name": "Zhihu（知乎搜索）",
+      "description": "知乎开放平台原生 Go 可执行搜索插件（支持动态时间戳签名、站内问答与全局双模式、点赞评论元数据）",
+      "kind": "executable",
+      "capabilities": [
+        "search"
+      ],
+      "modes": [
+        "community",
+        "general",
+        "deep"
+      ],
+      "latestVersion": "1.0.0",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "protocolVersion": 1,
+          "cliCompatibility": {
+            "maximumVersionExclusive": "1.0.0",
+            "minimumVersion": "0.1.0"
+          },
+          "publishedAt": "2026-12-27T10:11:43Z",
+          "artifacts": [
+            {
+              "os": "windows",
+              "arch": "amd64",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/zhihu-v1.0.0/zhihu-1.0.0-windows-amd64.zip",
+              "sha256": "6b3f2b0b399c13efc5dd7ac1280b0ea93125fe13b682a1ad6e016df8ee55c857",
+              "size": 3047507,
+              "format": "zip"
+            },
+            {
+              "os": "linux",
+              "arch": "amd64",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/zhihu-v1.0.0/zhihu-1.0.0-linux-amd64.zip",
+              "sha256": "6a482ebf40308fdf43b6c3e7dcce0a5174f6082d2c89803ab234a418ba513a60",
+              "size": 2964618,
+              "format": "zip"
+            },
+            {
+              "os": "linux",
+              "arch": "arm64",
+              "url": "https://github.com/eucli-projects/eucli-search-plugins/releases/download/zhihu-v1.0.0/zhihu-1.0.0-linux-arm64.zip",
+              "sha256": "c0532542159877af087719465b8e3b9627a0d38bb3ea86bbc6e9546faa019dec",
+              "size": 2675317,
+              "format": "zip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "baseUrl": "https://api.parallel.ai",
+  "operations": {
+    "search": {
+      "method": "POST",
+      "path": "/v1beta/search",
+      "authHeader": {
+        "name": "x-api-key"
+      },
+      "bodyTemplate": {
+        "objective": "{query}",
+        "max_results": "$maxResults"
+      },
+      "response": {
+        "itemsPath": ["results"],
+        "fields": {
+          "title": ["title"],
+          "url": ["url"],
+          "snippet": ["excerpts", "snippet"],
+          "content": ["excerpts"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

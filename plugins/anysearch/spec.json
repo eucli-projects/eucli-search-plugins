@@ -1,0 +1,42 @@
+{
+  "baseUrl": "https://api.anysearch.com",
+  "operations": {
+    "search": {
+      "method": "POST",
+      "path": "/v1/search",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "query": "{query}",
+        "max_results": "$maxResults",
+        "domain": "{domain}",
+        "tag": "{tag}",
+        "zone": "{zone}",
+        "language": "{language}"
+      },
+      "modeOverrides": {
+        "academic": {
+          "bodyFields": {
+            "domain": "academic"
+          }
+        }
+      },
+      "response": {
+        "codeField": "code",
+        "expectedCode": 0,
+        "messageField": "message",
+        "itemsPath": ["data.results"],
+        "fields": {
+          "title": ["title"],
+          "url": ["url"],
+          "snippet": ["snippet", "content"],
+          "content": ["content", "snippet"]
+        },
+        "authStatusCodes": [401, 403],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

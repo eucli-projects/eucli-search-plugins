@@ -1,0 +1,35 @@
+{
+  "baseUrl": "https://api.bochaai.com",
+  "operations": {
+    "search": {
+      "method": "POST",
+      "path": "/v1/web-search",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "query": "{query}",
+        "count": "$maxResults",
+        "freshness": "{timeRange}",
+        "summary": true
+      },
+      "response": {
+        "codeField": "code",
+        "expectedCode": 200,
+        "messageField": "msg",
+        "itemsPath": ["data.webPages.value"],
+        "fields": {
+          "title": ["name", "title"],
+          "url": ["url"],
+          "snippet": ["summary", "snippet"],
+          "content": ["summary", "snippet"],
+          "publishedAt": ["datePublished", "dateLastCrawled"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

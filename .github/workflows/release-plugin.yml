@@ -1,0 +1,80 @@
+name: Release Plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      plugin_id:
+        description: '目标插件 ID（留空则发布全部插件）'
+        type: string
+        required: false
+        default: ''
+      dry_run:
+        description: '仅构建校验与生成本地索引预览，不上传 Release 也不提交索引'
+        type: boolean
+        required: false
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-plugin-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Validate, Pack & Publish Plugins
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Run full test suite
+        run: |
+          go vet ./...
+          go test -count=1 ./...
+
+      - name: Pack plugins and build static store index
+        shell: bash
+        env:
+          PLUGIN_ID: ${{ inputs.plugin_id }}
+        run: |
+          set -euo pipefail
+          args=(--root . --out dist/plugins --index registry/index.json)
+          if [ -n "$PLUGIN_ID" ]; then
+            args+=(--plugin "$PLUGIN_ID")
+          fi
+          go run ./cmd/plugin-pack build-index "${args[@]}"
+
+      - name: Upload plugin releases to this plugin repository (when not dry_run)
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for f in dist/plugins/*.zip; do
+            base="$(basename "$f")"
+            plugin_id="$(echo "$base" | cut -d'-' -f1)"
+            ver="$(echo "$base" | cut -d'-' -f2)"
+            tag="${plugin_id}-v${ver}"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "$f" --clobber
+            else
+              gh release create "$tag" "$f" --title "$tag" --notes "Official search provider plugin release ${tag}"
+            fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/index.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(registry): update static plugin index"
+            git push
+          fi

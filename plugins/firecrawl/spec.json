@@ -1,0 +1,51 @@
+{
+  "baseUrl": "https://api.firecrawl.dev",
+  "operations": {
+    "search": {
+      "method": "POST",
+      "path": "/v1/search",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "query": "{query}",
+        "limit": "$maxResults",
+        "lang": "{language}",
+        "country": "{country}"
+      },
+      "response": {
+        "itemsPath": ["data"],
+        "creditsPath": ["creditsUsed"],
+        "fields": {
+          "title": ["title"],
+          "url": ["url"],
+          "snippet": ["description", "markdown"],
+          "content": ["markdown", "description"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    },
+    "extract": {
+      "method": "POST",
+      "path": "/v1/scrape",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "url": "{url}",
+        "formats": ["markdown"]
+      },
+      "response": {
+        "extractTitlePath": ["data.metadata.title"],
+        "extractContentPath": ["data.markdown", "data.content"],
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}

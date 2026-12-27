@@ -1,0 +1,25 @@
+{
+  "protocolVersion": 1,
+  "id": "brave",
+  "name": "Brave Search",
+  "description": "Brave 独立索引网页与新闻搜索（低延迟、高配额）",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["search"],
+  "modes": ["general", "news", "deep"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "1.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["BRAVE_API_KEY"],
+    "configKey": "brave"
+  },
+  "limits": {
+    "defaultMaxResults": 10,
+    "maxResults": 20
+  },
+  "costHintUsd": 0.005
+}

@@ -1,0 +1,25 @@
+{
+  "protocolVersion": 1,
+  "id": "tavily",
+  "name": "Tavily",
+  "description": "Tavily AI 搜索与单页正文提取（支持深度档位、新闻/财经主题、直接答案与日期过滤）",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["search", "extract"],
+  "modes": ["general", "news", "academic", "extract", "deep"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "1.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["TAVILY_API_KEY"],
+    "configKey": "tavily"
+  },
+  "limits": {
+    "defaultMaxResults": 5,
+    "maxResults": 20
+  },
+  "costHintUsd": 0.008
+}

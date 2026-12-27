@@ -1,0 +1,25 @@
+{
+  "protocolVersion": 1,
+  "id": "parallel",
+  "name": "Parallel",
+  "description": "Parallel 面向 AI Agent 的低延迟高摘录密度网页搜索",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["search"],
+  "modes": ["general", "news", "academic", "deep"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "1.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["PARALLEL_API_KEY"],
+    "configKey": "parallel"
+  },
+  "limits": {
+    "defaultMaxResults": 10,
+    "maxResults": 20
+  },
+  "costHintUsd": 0.001
+}

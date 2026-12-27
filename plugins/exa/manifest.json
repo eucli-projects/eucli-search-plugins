@@ -1,0 +1,25 @@
+{
+  "protocolVersion": 1,
+  "id": "exa",
+  "name": "Exa",
+  "description": "Exa 神经语义搜索（擅长技术文档、学术论文、代码与深度召回）",
+  "version": "1.0.0",
+  "kind": "declarative",
+  "capabilities": ["search"],
+  "modes": ["general", "news", "academic", "deep"],
+  "cliCompatibility": {
+    "minimumVersion": "0.1.0",
+    "maximumVersionExclusive": "1.0.0"
+  },
+  "auth": {
+    "required": true,
+    "allowAnonymous": false,
+    "envVars": ["EXA_API_KEY"],
+    "configKey": "exa"
+  },
+  "limits": {
+    "defaultMaxResults": 8,
+    "maxResults": 100
+  },
+  "costHintUsd": 0.007
+}

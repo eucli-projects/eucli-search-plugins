@@ -26,20 +26,17 @@
 
 ## 按仓定制占位入口
 
-以下 10 颗入口默认未实现，通过 `verify-placeholders` 接入 `verify-instances-local`；运行即打印适用条件、补全方向与丢弃说明（均支持 `--json`）：
+以下 7 颗入口默认未实现，通过 `verify-placeholders` 接入 `verify-instances-local`；运行即打印适用条件、补全方向与丢弃说明（均支持 `--json`）：
 
 | 占位入口 | 对应场景 |
 | --- | --- |
 | [cmd/verify-functional/](cmd/verify-functional/README.md) | 功能正确性验证 |
-| [cmd/verify-service-auth/](cmd/verify-service-auth/README.md) | 服务启动与鉴权访问隔离 |
 | [cmd/verify-data-migration/](cmd/verify-data-migration/README.md) | 数据迁移与故障恢复安全 |
 | [cmd/verify-extension-install/](cmd/verify-extension-install/README.md) | 扩展安装、更新与破包拦截 |
 | [cmd/verify-subprocess-safety/](cmd/verify-subprocess-safety/README.md) | 子进程限流与进程树安全终止 |
 | [cmd/verify-security-policy/](cmd/verify-security-policy/README.md) | 安全策略判定验证 |
-| [cmd/verify-frontend-governance/](cmd/verify-frontend-governance/README.md) | 前端与客户端代码治理及状态刷新校验 |
 | [cmd/verify-build-cache/](cmd/verify-build-cache/README.md) | 云端构建缓存配置与同仓互通 |
 | [cmd/verify-path-centralization/](cmd/verify-path-centralization/README.md) | 路径与文件名函数化归口（去硬拼接） |
-| [cmd/verify-visual-tokens/](cmd/verify-visual-tokens/README.md) | 视觉色号与间距设计令牌化（去硬编码） |
 
 ## 自测
 
