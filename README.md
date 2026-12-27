@@ -4,7 +4,7 @@
 
 ## 场景速查
 
-- **校验与测试全部插件**：运行 `go -C .dev-tools run ./cmd/run-actions --root .. verify-fast`（执行静态门禁、全部 11 款插件结构校验、`zhihu` 可执行插件单测与确定性打包测试）。
+- **校验与测试全部插件**：运行 `go -C .dev-tools run ./cmd/run-actions --root .. verify-fast`（执行静态门禁、全部 12 款插件结构校验、`zhihu` 可执行插件单测与确定性打包测试）。
 - **本地全量打包并刷新商店索引**：运行 `go run ./cmd/plugin-pack build-index --root . --out dist/plugins --index registry/index.json`。
 - **云端发布单款或全量插件**：手动触发 `.github/workflows/release-plugin.yml`（预演传 `-f dry_run=true`），成品发布至本仓 GitHub Releases（标签 `<plugin-id>-v<version>`）并原子更新本仓 `registry/index.json`。
 
@@ -14,7 +14,7 @@
 
 | 模块 / 文档 | 干嘛的 | 什么时候翻阅 |
 | --- | --- | --- |
-| [供应商插件目录 (`plugins/`)](plugins/README.md) | 11 款首批官方插件清单（10 款声明式 + 1 款原生 Go 可执行 `zhihu`）与扩展规范 | 新增、调整或排查任一搜索供应商插件时 |
+| [供应商插件目录 (`plugins/`)](plugins/README.md) | 12 款官方插件清单（11 款声明式 + 1 款原生 Go 可执行 `zhihu`）与扩展规范 | 新增、调整或排查任一搜索供应商插件时 |
 | [插件开发与发布指南](docs/development.md) | 声明式与可执行插件编写、确定性打包、静态索引维护与独立发版流 | 开发新插件、本地打包或准备发布插件版本时 |
 | [测试与验证说明](docs/testing.md) | 本仓分层验证体系与测试底座消费说明 | 排查或扩充仓库级测试验证原子时 |
 
@@ -47,7 +47,7 @@
 
 | 占位入口 | 对应场景 | 处理方式 |
 | --- | --- | --- |
-| [功能正确性 (`verify-functional`)](.dev-tools/cmd/verify-functional/README.md) | 11 款插件清单校验、打包与可执行协议测试 | 已由 `tests/` 与 `plugins/zhihu` 覆盖 |
+| [功能正确性 (`verify-functional`)](.dev-tools/cmd/verify-functional/README.md) | 12 款插件清单校验、打包与可执行协议测试 | 已由 `tests/` 与 `plugins/zhihu` 覆盖 |
 | [数据迁移与恢复 (`verify-data-migration`)](.dev-tools/cmd/verify-data-migration/README.md) | 商店静态索引历史版本保旧与合并更新 | 已由 `cmd/plugin-pack` 覆盖 |
 | [扩展安装与破包拦截 (`verify-extension-install`)](.dev-tools/cmd/verify-extension-install/README.md) | 确定性归档与 SHA-256 校验和生成 | 已由 `tests/plugins_test.go` 覆盖 |
 | [子进程安全与进程树 (`verify-subprocess-safety`)](.dev-tools/cmd/verify-subprocess-safety/README.md) | 可执行插件优雅响应 `stop` 退出 | 已由 `plugins/zhihu` 覆盖 |

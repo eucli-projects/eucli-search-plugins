@@ -1,0 +1,34 @@
+{
+  "baseUrl": "https://api.deepseek.com",
+  "operations": {
+    "search": {
+      "method": "POST",
+      "path": "/v1/tools/search",
+      "authHeader": {
+        "name": "Authorization",
+        "prefix": "Bearer "
+      },
+      "bodyTemplate": {
+        "type": "text",
+        "query": "{query}",
+        "count": "$maxResults",
+        "need_content": "$includeContent",
+        "ori_question": "{option.ori_question}",
+        "localization": "{option.localization}"
+      },
+      "response": {
+        "itemsPath": ["results"],
+        "fields": {
+          "title": ["title"],
+          "url": ["url"],
+          "snippet": ["summary", "content"],
+          "content": ["content", "summary"],
+          "score": ["score"]
+        },
+        "authStatusCodes": [401, 403],
+        "quotaStatusCodes": [402],
+        "rateLimitStatusCodes": [429]
+      }
+    }
+  }
+}
