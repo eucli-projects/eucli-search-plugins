@@ -11,6 +11,7 @@
         "search_depth": "{searchDepth}",
         "topic": "{topic}",
         "include_answer": "$includeAnswer",
+        "include_raw_content": "$includeContent",
         "country": "{country}",
         "time_range": "{timeRange}",
         "start_date": "{startDate}",
